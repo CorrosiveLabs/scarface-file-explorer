@@ -6,6 +6,8 @@ search.
 
 **[Download Scarface-File-Explorer.zip](https://github.com/scarface-decomp/scarface-file-explorer/releases/latest/download/Scarface-File-Explorer.zip)** (about 1 MB)
 
+**[Discord](https://discord.gg/azvrtGBvau)** · **[Website](https://scarface-decomp.pages.dev/)**
+
 1. **Unpack the whole .zip** into a folder of its own, not into the game's folder.
 2. **Start it**: on Windows double-click **`EXPLORE_GAME_FILES.bat`**; on macOS or Linux run
    `sh explore_game_files.sh`. Your browser opens http://127.0.0.1:8086.
