@@ -1,0 +1,6 @@
+/extracted/
+/binaries/*
+!/binaries/README.txt
+__pycache__/
+*.pyc
+*.log
