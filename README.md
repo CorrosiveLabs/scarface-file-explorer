@@ -13,6 +13,26 @@ search.
    **Use this copy**. Then press **Copy everything, PC first**, and look around. The page says how much space the
    copies need.
 
+## From a shell (no browser)
+
+The same readers run from the command line, for scripts and for work in a shell. `--game` is the folder the game is
+installed in (or a single `.rcf`, or a disc image; it also comes from `SCARFACE_DIR`). A `patch*.rcf` in the folder is
+read over `cement.rcf`, as the game reads it.
+
+```sh
+python3 sfe.py list        --game ~/scarface/game --find scriptc        # the entries of the archives
+python3 sfe.py scripts     --game ~/scarface/game                       # the scripts among them
+python3 sfe.py decompile   --game ~/scarface/game "scriptc\characters\maincharacter.cso"   # Torque text
+python3 sfe.py search      --game ~/scarface/game --for "SGS_AutoSave"   # a regular expression, over every script
+python3 sfe.py extract     --game ~/scarface/game --find gamesaves.cso --out ./out
+python3 sfe.py exe-strings --game ~/scarface/game --for Taunt           # strings of Scarface.exe's .rdata, by address
+python3 sfe.py exe-strings --game ~/scarface/game --calls               # the script statements the engine itself calls
+```
+
+The hashed names of the scripts (`stx...`) are resolved with `reports/hash_names.json`; `--no-names` leaves them as
+they are. `exe-strings` reads the retail `Scarface.exe`: SecuROM packs the code, not `.rdata`, so the names and
+script lines that the decompilation cites by address (`DAT_0x0073C5A8` and so on) are plain in the file.
+
 ## Good to know
 
 * **You need Python 3** (3.9 or newer, free from [python.org](https://www.python.org/downloads/); on Windows, tick
@@ -22,8 +42,8 @@ search.
 * **Nothing is uploaded.** It runs on your computer and only reads your game. The copies go into its own `extracted`
   folder. They are for your own use, so don't share them.
 * **Blender** is only needed to open models, map areas and cutscenes there. **FFmpeg** is only needed to watch the videos.
-* **Limits:** it has only been tried on Windows so far, with the installed PC game. Some file formats are only partly
-  understood. It doesn't change the game or put files back into it.
+* **Limits:** it has only been tried on Windows so far, with the installed PC game — the shell commands also run on
+  Linux, headless. Some file formats are only partly understood. It doesn't change the game or put files back into it.
 
 ## Help and mistakes
 
